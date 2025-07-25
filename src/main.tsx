@@ -30,12 +30,8 @@ root.render(
 // Initialize store and then render the actual app
 const initializeApp = async () => {
   try {
-    console.log('🚀 Starting app initialization...');
-    
     // Wait for store initialization to complete
     await initializeStore();
-    
-    console.log('✅ App initialization completed successfully');
     
     // Now render the actual app
     root.render(

@@ -1,5 +1,6 @@
 export interface FoodItem {
   id: string;
+  userId: string; // Associate item with specific user
   name: string;
   barcode?: string;
   quantity: number;
@@ -95,7 +96,7 @@ export interface AppStore {
   logout: () => void;
   
   // Actions
-  addItem: (item: Omit<FoodItem, 'id' | 'createdAt' | 'updatedAt'>) => Promise<void>;
+  addItem: (item: Omit<FoodItem, 'id' | 'userId' | 'createdAt' | 'updatedAt'>) => Promise<void>;
   updateItem: (id: string, updates: Partial<FoodItem>) => Promise<void>;
   deleteItem: (id: string) => Promise<void>;
   loadItems: () => Promise<void>;

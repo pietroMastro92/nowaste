@@ -13,6 +13,7 @@ interface NoWasteDB extends DBSchema {
     key: string;
     value: FoodItem;
     indexes: {
+      'by-user': string; // Index items by userId
       'by-expiry': Date;
       'by-category': FoodCategory;
       'by-status': ItemStatus;
@@ -33,7 +34,7 @@ interface NoWasteDB extends DBSchema {
 }
 
 const DB_NAME = 'nowaste-db';
-const DB_VERSION = 2;
+const DB_VERSION = 3; // Increment version to trigger migration
 
 let dbInstance: IDBPDatabase<NoWasteDB> | null = null;
 
@@ -69,6 +70,7 @@ export const initDatabase = async (): Promise<IDBPDatabase<NoWasteDB>> => {
         // Items store
         console.log('📁 Creating items store...');
         const itemsStore = db.createObjectStore('items', { keyPath: 'id' });
+        itemsStore.createIndex('by-user', 'userId'); // Add new index
         itemsStore.createIndex('by-expiry', 'expiryDate');
         itemsStore.createIndex('by-category', 'category');
         
@@ -143,6 +145,11 @@ export const databaseService = {
     return db.getAll('items');
   },
 
+  async getItemsByUser(userId: string): Promise<FoodItem[]> {
+    const db = await initDatabase();
+    return db.getAllFromIndex('items', 'by-user', userId);
+  },
+
   async getItem(id: string): Promise<FoodItem | undefined> {
     const db = await initDatabase();
     return db.get('items', id);
@@ -170,6 +177,26 @@ export const databaseService = {
     const notifications = await notificationIndex.getAll(id);
     for (const notification of notifications) {
       await tx.objectStore('notifications').delete(notification.id);
+    }
+    
+    await tx.done;
+  },
+
+  async deleteItemsByUser(userId: string): Promise<void> {
+    const db = await initDatabase();
+    const items = await this.getItemsByUser(userId);
+    const tx = db.transaction(['items', 'notifications'], 'readwrite');
+    
+    for (const item of items) {
+      // Delete item
+      await tx.objectStore('items').delete(item.id);
+      
+      // Delete related notifications
+      const notificationIndex = tx.objectStore('notifications').index('by-item');
+      const notifications = await notificationIndex.getAll(item.id);
+      for (const notification of notifications) {
+        await tx.objectStore('notifications').delete(notification.id);
+      }
     }
     
     await tx.done;
@@ -240,6 +267,38 @@ export const databaseService = {
     
     const range = IDBKeyRange.upperBound(beforeDate);
     return index.getAll(range);
+  },
+
+  // Migration operations
+  async migrateItemsToUsers(): Promise<void> {
+    const db = await initDatabase();
+    
+    // Get admin user
+    const adminUser = await this.getUserByEmail('admin@nowaste.com');
+    if (!adminUser) {
+      console.warn('⚠️ No admin user found for migration');
+      return;
+    }
+
+    // Get all items that don't have a userId
+    const allItems = await db.getAll('items');
+    const itemsToMigrate = allItems.filter(item => !item.userId);
+    
+    if (itemsToMigrate.length === 0) {
+      console.log('✅ No items need migration');
+      return;
+    }
+
+    console.log(`🔄 Migrating ${itemsToMigrate.length} items to admin user`);
+    
+    const tx = db.transaction('items', 'readwrite');
+    for (const item of itemsToMigrate) {
+      const updatedItem = { ...item, userId: adminUser.id };
+      await tx.objectStore('items').put(updatedItem);
+    }
+    await tx.done;
+    
+    console.log('✅ Items migration completed');
   },
 
   // Utility operations

@@ -68,7 +68,7 @@ const AddItem: React.FC = () => {
     setLookupResult(null);
     
     try {
-      console.log('🔍 Starting food identification for barcode:', barcode);
+  
       const product = await foodIdentificationService.identifyFood(barcode);
       
       if (product) {
@@ -98,13 +98,13 @@ const AddItem: React.FC = () => {
           message: `✅ Found: ${product.name}`
         });
         
-        console.log('✅ Food identified successfully:', product);
+  
       } else {
         setLookupResult({
           success: false,
           message: '❌ Product not found in database. Please fill details manually.'
         });
-        console.log('ℹ️ Product not found, user will need to fill manually');
+  
       }
     } catch (error) {
       console.error('❌ Error during food identification:', error);
@@ -336,44 +336,7 @@ const AddItem: React.FC = () => {
           >
             Cancel
           </button>
-          
-          {/* Test barcodes for debugging */}
-          {process.env.NODE_ENV === 'development' && (
-            <div className="test-barcodes" style={{ marginTop: '20px', padding: '15px', background: '#f5f5f5', borderRadius: '8px' }}>
-              <h4>🧪 Test Barcodes (Dev Only)</h4>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-                <button 
-                  type="button" 
-                  className="btn btn-secondary btn-small"
-                  onClick={() => handleBarcodeScanned('3017620422003')}
-                >
-                  🥜 Nutella
-                </button>
-                <button 
-                  type="button" 
-                  className="btn btn-secondary btn-small"
-                  onClick={() => handleBarcodeScanned('5449000000996')}
-                >
-                  🥤 Coca-Cola
-                </button>
-                <button 
-                  type="button" 
-                  className="btn btn-secondary btn-small"
-                  onClick={() => handleBarcodeScanned('8076809513821')}
-                  style={{ backgroundColor: '#ff6b6b', color: 'white' }}
-                >
-                  🍝 Barilla Pasta (FIXED)
-                </button>
-                <button 
-                  type="button" 
-                  className="btn btn-secondary btn-small"
-                  onClick={() => handleBarcodeScanned('3274080005003')}
-                >
-                  🧀 President Cheese
-                </button>
-              </div>
-            </div>
-          )}
+
         </div>
       </form>
 

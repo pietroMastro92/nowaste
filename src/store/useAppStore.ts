@@ -65,6 +65,10 @@ export const useAppStore = create<AppStore>()(
                 isLoading: false
               }
             }));
+
+            // Load user's items after successful login
+            const { loadItems } = get();
+            await loadItems();
           } catch (error) {
             const errorMessage = error instanceof Error ? error.message : 'Login failed';
             set(state => ({
@@ -94,6 +98,10 @@ export const useAppStore = create<AppStore>()(
                 isLoading: false
               }
             }));
+
+            // Load user's items after successful registration
+            const { loadItems } = get();
+            await loadItems();
           } catch (error) {
             set(state => ({
               ...state,
@@ -112,6 +120,7 @@ export const useAppStore = create<AppStore>()(
               currentUser: null,
               isLoading: false
             },
+            // Don't clear items - they stay in database for when user logs back in
             items: [],
             settings: DEFAULT_SETTINGS,
             filter: DEFAULT_FILTER
@@ -123,10 +132,16 @@ export const useAppStore = create<AppStore>()(
           set({ isLoading: true, error: null });
           
           try {
+            const { auth } = get();
+            if (!auth.currentUser) {
+              throw new Error('User must be logged in to add items');
+            }
+
             const now = new Date();
             const item: FoodItem = {
               ...itemData,
               id: crypto.randomUUID(),
+              userId: auth.currentUser.id, // Associate item with current user
               createdAt: now,
               updatedAt: now
             };
@@ -159,16 +174,22 @@ export const useAppStore = create<AppStore>()(
           set({ isLoading: true, error: null });
           
           try {
-            const { items, settings } = get();
+            const { items, settings, auth } = get();
             const existingItem = items.find(item => item.id === id);
             
             if (!existingItem) {
               throw new Error('Item not found');
             }
 
+            // Ensure user can only update their own items
+            if (existingItem.userId !== auth.currentUser?.id) {
+              throw new Error('You can only update your own items');
+            }
+
             const updatedItem: FoodItem = {
               ...existingItem,
               ...updates,
+              userId: existingItem.userId, // Preserve the userId
               updatedAt: new Date()
             };
 
@@ -201,6 +222,18 @@ export const useAppStore = create<AppStore>()(
           set({ isLoading: true, error: null });
           
           try {
+            const { items, auth } = get();
+            const existingItem = items.find(item => item.id === id);
+            
+            if (!existingItem) {
+              throw new Error('Item not found');
+            }
+
+            // Ensure user can only delete their own items
+            if (existingItem.userId !== auth.currentUser?.id) {
+              throw new Error('You can only delete your own items');
+            }
+
             await databaseService.deleteItem(id);
             await notificationService.cancelItemNotifications(id);
 
@@ -220,7 +253,14 @@ export const useAppStore = create<AppStore>()(
           set({ isLoading: true, error: null });
           
           try {
-            const items = await databaseService.getAllItems();
+            const { auth } = get();
+            if (!auth.currentUser) {
+              set({ items: [], isLoading: false });
+              return;
+            }
+
+            // Load only items for the current user
+            const items = await databaseService.getItemsByUser(auth.currentUser.id);
             set({ items, isLoading: false });
           } catch (error) {
             set({ 
@@ -401,6 +441,9 @@ export const initializeStore = async () => {
   try {
     // Create default admin account if it doesn't exist
     await createDefaultAdminAccount();
+    
+    // Migrate existing items to be user-specific
+    await databaseService.migrateItemsToUsers();
     
     // Check for existing session
     const currentUser = authService.getCurrentSession();

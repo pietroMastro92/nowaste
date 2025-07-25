@@ -52,9 +52,7 @@ const Settings: React.FC = () => {
     }
   };
 
-  const handleTestNotification = () => {
-    notificationService.sendTestNotification();
-  };
+
 
   const handleReset = () => {
     setFormData({
@@ -134,16 +132,7 @@ const Settings: React.FC = () => {
             </p>
           </div>
 
-          {formData.notificationsEnabled && notificationService.isEnabled() && (
-            <div className="form-group">
-              <button 
-                className="btn btn-secondary"
-                onClick={handleTestNotification}
-              >
-                Send Test Notification
-              </button>
-            </div>
-          )}
+
         </div>
 
         {/* Defaults Section */}
