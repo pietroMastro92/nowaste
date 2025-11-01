@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
+import type { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppStore } from '../../store/useAppStore';
 import authService from '../../services/auth';
 
-const Register: React.FC = () => {
+const Register: FC = () => {
   const { register, auth } = useAppStore();
   const [formData, setFormData] = useState({
     email: '',
@@ -15,10 +16,10 @@ const Register: React.FC = () => {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
-    
+
     // Clear field-specific error when user starts typing
     if (errors[name]) {
       setErrors(prev => ({ ...prev, [name]: '' }));
@@ -59,9 +60,9 @@ const Register: React.FC = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    
+
     if (!validateForm()) return;
 
     await register(formData.email, formData.alias, formData.password);

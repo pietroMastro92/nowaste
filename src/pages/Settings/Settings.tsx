@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
-import { useSettings, useAppStore } from '../../store/useAppStore';
+import { useState, type ChangeEvent } from 'react';
+import type { FC } from 'react';
+import { useAppStore, useSettings } from '../../store/useAppStore';
 import notificationService from '../../services/notifications';
 import LoadingSpinner from '../../components/common/LoadingSpinner';
 
-const Settings: React.FC = () => {
+const Settings: FC = () => {
   const settings = useSettings();
   const { updateSettings, isLoading } = useAppStore();
   const [hasChanges, setHasChanges] = useState(false);
@@ -16,12 +17,12 @@ const Settings: React.FC = () => {
     theme: settings.theme
   });
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value, type } = e.target;
-    const newValue = type === 'checkbox' 
+    const newValue = type === 'checkbox'
       ? (e.target as HTMLInputElement).checked
-      : type === 'number' 
-        ? parseInt(value) || 0 
+      : type === 'number'
+        ? parseInt(value) || 0
         : value;
 
     setFormData(prev => ({
