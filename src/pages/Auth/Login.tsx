@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import { useState, type ChangeEvent, type FormEvent } from 'react';
+import type { FC } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppStore } from '../../store/useAppStore';
 
-const Login: React.FC = () => {
+const Login: FC = () => {
   const { login, auth, error } = useAppStore();
   const [formData, setFormData] = useState({
     email: '',
@@ -11,12 +12,10 @@ const Login: React.FC = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-
-
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
-    
+
     // Clear field-specific error when user starts typing
     if (errors[name]) {
       setErrors(prev => ({ ...prev, [name]: '' }));
@@ -40,15 +39,18 @@ const Login: React.FC = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    
+
     if (!validateForm()) return;
 
     try {
       await login(formData.email, formData.password);
     } catch (err) {
-      setErrors({ general: error || 'Login failed. Please try again.' });
+      const message = err instanceof Error
+        ? err.message
+        : error || 'Login failed. Please try again.';
+      setErrors({ general: message });
     }
   };
 
