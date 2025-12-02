@@ -1,123 +1,137 @@
+# 🍎 NoWaste - Tauri Desktop App
 
-[![Join our Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/hidden_coding)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/aero25x)
-[![Twitter](https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=x&logoColor=white)](https://x.com/aero25x)
-[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@flaming_chameleon)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Tauri](https://img.shields.io/badge/Tauri-2.0-blue)](https://tauri.app/)
+[![React](https://img.shields.io/badge/React-18-blue)](https://reactjs.org/)
 
+**NoWaste** is a cross-platform desktop application built with Tauri that helps you reduce food waste, organize your pantry, and save money by tracking expiration dates and sending smart reminders.
 
-# Tauri Shadcn Vite Template
+## 🎯 Project Goals
 
-[![License](https://img.shields.io/github/license/Aero25x/tauri-shadcn-vite-template)](https://github.com/Aero25x/tauri-shadcn-vite-template/blob/main/LICENSE)
-[![Issues](https://img.shields.io/github/issues/Aero25x/tauri-shadcn-vite-template)](https://github.com/Aero25x/tauri-shadcn-vite-template/issues)
-[![Stars](https://img.shields.io/github/stars/Aero25x/tauri-shadcn-vite-template)](https://github.com/Aero25x/tauri-shadcn-vite-template/stargazers)
+- **Reduce Food Waste**: Track food expiration dates to prevent items from spoiling
+- **Save Money**: Avoid buying duplicate items and throwing away expired food
+- **Organize Pantry**: Keep your kitchen inventory organized and accessible
+- **Smart Reminders**: Get notifications before items expire
+- **Eco-Friendly**: Contribute to reducing environmental impact through better food management
 
-This repository provides a starter template for building cross-platform desktop applications using **Tauri**, **Vite**, **React**, and **shadcn**. The template is designed to help you quickly set up a modern, secure, and lightweight desktop application with a great user interface.
+## ✨ Features
 
-## Features
+- 📱 **User Authentication**: Secure login and registration system
+- 🥘 **Food Item Tracking**: Add, edit, and manage food items with expiration dates
+- 🔔 **Smart Notifications**: Customizable expiry warnings
+- 📊 **Status Overview**: Visual dashboard showing fresh, expiring, and expired items
+- 🔍 **Advanced Filtering**: Search and filter by category, status, and name
+- 🌍 **Multi-language Support**: Available in English, Italian, Spanish, French, and German
+- 🎨 **"Green & Pop" Design**: Modern, vibrant UI with a fresh aesthetic
+- 🌓 **Dark Mode**: Switch between light and dark themes
 
-- **Cross-platform Support**: Build applications for Windows, macOS, and Linux.
-- **Lightweight & Secure**: Tauri ensures a small application size and enhanced security.
-- **Fast Development**: Vite provides lightning-fast build times and a smooth developer experience.
-- **Modern UI Components**: Styled with shadcn, offering a set of accessible, customizable UI components.
-- **React-based UI**: Leverage React to build dynamic user interfaces.
+## 🛠️ Technologies
 
-## Technologies Used
+- **[Tauri](https://tauri.app/)**: Lightweight, secure desktop framework
+- **[React](https://reactjs.org/)**: Modern UI library
+- **[TypeScript](https://www.typescriptlang.org/)**: Type-safe development
+- **[Vite](https://vitejs.dev/)**: Fast build tool
+- **[Tailwind CSS](https://tailwindcss.com/)**: Utility-first styling
+- **[Zustand](https://github.com/pmndrs/zustand)**: State management
+- **[Three.js](https://threejs.org/)**: 3D animations (IconBurst)
 
-- **[Tauri](https://tauri.app/)**: A framework for building tiny, fast, and secure desktop applications with web technologies.
-- **[Vite](https://vitejs.dev/)**: A frontend build tool that provides fast development and optimized production builds.
-- **[React](https://reactjs.org/)**: A popular JavaScript library for building user interfaces.
-- **[shadcn](https://shadcn.dev/)**: A component library styled with Radix UI, tailored for modern web applications.
+## 📋 Prerequisites
 
-## Prerequisites
+- **Node.js**: v18 or later
+- **Rust**: Latest stable version
+- **npm** or **yarn**: Package manager
 
-Before you begin, ensure you have met the following requirements:
-
-- **Node.js**: Version 14.x or later
-- **Rust**: Required for Tauri development
-- **yarn** or **npm**: For package management
-
-## Installation
+## 🚀 Installation
 
 1. **Clone the repository**:
-
    ```bash
-   git clone https://github.com/Aero25x/tauri-shadcn-vite-template.git
-   cd tauri-shadcn-vite-template
+   git clone https://github.com/pietroMastro92/nowaste.git
+   cd nowaste
+   git checkout tauri-version
    ```
 
 2. **Install dependencies**:
-
-   If you use `yarn`:
-
-   ```bash
-   yarn install
-   ```
-
-   Or if you use `npm`:
-
    ```bash
    npm install
    ```
 
-3. **Run the application**:
-
-   For development:
-
+3. **Run the development server**:
    ```bash
-   yarn tauri dev
+   npm run tauri dev
    ```
 
-   For production:
-
+4. **Build for production**:
    ```bash
-   yarn tauri build
+   npm run tauri build
    ```
 
-## Usage
-
-This template is intended to be a starting point for your Tauri-based desktop applications. Here's how to get started:
-
-1. **Start Developing**: After following the installation steps, you can start building your application by modifying the React components in the `src` directory.
-2. **Build for Production**: When you're ready to distribute your application, run `yarn tauri build` to create a production-ready bundle.
-
-## Project Structure
-
-Here's a brief overview of the project's structure:
+## 📂 Project Structure
 
 ```
 .
 ├── src/
-│   ├── components/   # React components
-│   ├── App.tsx       # Main React app
-│   └── main.tsx      # Entry point for Vite
-├── tauri.conf.json   # Tauri configuration
-├── package.json      # Node.js dependencies and scripts
-├── yarn.lock         # Yarn lock file (or package-lock.json for npm)
-└── README.md         # Project documentation
+│   ├── components/         # Reusable UI components
+│   ├── pages/             # Application pages
+│   │   ├── Auth/          # Login & Register
+│   │   ├── Dashboard/     # Main dashboard
+│   │   ├── AddItem/       # Add/Edit items
+│   │   └── Settings/      # App settings
+│   ├── services/          # Business logic
+│   ├── store/             # Zustand state management
+│   ├── i18n.tsx           # Internationalization
+│   └── App.tsx            # Main app component
+├── src-tauri/             # Tauri backend (Rust)
+└── README.md
 ```
 
-## Contributing
+## 🎨 Design Philosophy
 
-Contributions are welcome! To contribute:
+NoWaste uses a **"Green & Pop"** color scheme that reflects its environmental mission:
+- 🟢 **Light Green Background**: Fresh, eco-friendly feel
+- 🟩 **Vibrant Green Accents**: Energy and vitality
+- 🔴 **Pop Red**: Urgent expiry warnings
+- 🟡 **Pop Yellow**: Important highlights
 
-1. Fork the repository.
-2. Create a new branch (`git checkout -b feature/your-feature-name`).
-3. Make your changes.
-4. Commit your changes (`git commit -m 'Add some feature'`).
-5. Push to the branch (`git push origin feature/your-feature-name`).
-6. Open a pull request.
+## 🔐 Default Credentials
 
-Please make sure your code adheres to the project's coding standards.
+For testing purposes:
+- **Email**: `admin@nowaste.com`
+- **Password**: `Admin123!`
 
-## License
+## 🌐 Supported Languages
 
-This project is licensed under the MIT License. See the [LICENSE](https://github.com/Aero25x/tauri-shadcn-vite-template/blob/main/LICENSE) file for more details.
+- 🇬🇧 English
+- 🇮🇹 Italiano
+- 🇪🇸 Español
+- 🇫🇷 Français
+- 🇩🇪 Deutsch
 
-## Acknowledgements
+## 📱 Platform Support
 
-- Thanks to the Tauri, Vite, React, and shadcn teams for their amazing tools and frameworks.
+- ✅ Windows
+- ✅ macOS
+- ✅ Linux
 
-[![Join our Telegram](https://img.shields.io/badge/Telegram-2CA5E0?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/hidden_coding)
-[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/aero25x)
-[![Twitter](https://img.shields.io/badge/Twitter-1DA1F2?style=for-the-badge&logo=x&logoColor=white)](https://x.com/aero25x)
-[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@flaming_chameleon)
+## 🤝 Contributing
+
+Contributions are welcome! Please:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/your-feature`)
+3. Commit your changes (`git commit -m 'Add feature'`)
+4. Push to the branch (`git push origin feature/your-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## 🙏 Acknowledgments
+
+- Template based on [Tauri Shadcn Vite Template](https://github.com/Aero25x/tauri-shadcn-vite-template)
+- Icons powered by [Lucide React](https://lucide.dev/)
+- UI animations using Three.js
+
+---
+
+**Made with ♻️ to reduce food waste and save the planet**
