@@ -48,42 +48,42 @@
   }
 
   .dark {
-    /* Dark mode styles - adapted for green theme */
-    --background: 124 16% 10%;
-    --foreground: 84 56% 89%;
+    /* Dark mode: slightly darker version of light theme */
+    --background: 84 56% 75%; /* Slightly darker green background */
+    --foreground: 124 16% 15%; /* Darker text */
     
-    --card: 124 16% 15%;
-    --card-foreground: 84 56% 89%;
+    --card: 86 64% 65%; /* Slightly darker card */
+    --card-foreground: 124 16% 15%;
     
-    --popover: 124 16% 10%;
-    --popover-foreground: 84 56% 89%;
+    --popover: 84 56% 75%;
+    --popover-foreground: 124 16% 15%;
     
-    --primary: 82 68% 46%;
+    --primary: 82 68% 40%; /* Slightly darker primary */
     --primary-foreground: 0 0% 100%;
     
-    --secondary: 124 16% 20%;
-    --secondary-foreground: 84 56% 89%;
+    --secondary: 86 64% 65%;
+    --secondary-foreground: 124 16% 15%;
     
-    --muted: 124 16% 20%;
-    --muted-foreground: 84 56% 60%;
+    --muted: 86 64% 65%;
+    --muted-foreground: 124 16% 25%;
     
-    --accent: 0 100% 71%;
+    --accent: 0 100% 65%; /* Slightly darker red */
     --accent-foreground: 0 0% 100%;
     
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 0 84.2% 55%;
     --destructive-foreground: 0 0% 98%;
     
-    --border: 124 16% 25%;
-    --input: 124 16% 25%;
-    --ring: 82 68% 46%;
+    --border: 82 68% 40%;
+    --input: 82 68% 40%;
+    --ring: 82 68% 40%;
     
-    --pop-yellow: 48 100% 62%;
+    --pop-yellow: 48 100% 55%; /* Slightly darker yellow */
     
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+    --chart-1: 12 76% 55%;
+    --chart-2: 173 58% 35%;
+    --chart-3: 197 37% 20%;
+    --chart-4: 43 74% 60%;
+    --chart-5: 27 87% 60%;
   }
 }
 

@@ -3,13 +3,16 @@ import ReactDOM from "react-dom/client";
 
 import { App } from "./App";
 import { I18nProvider } from "./i18n";
+import { ThemeProvider } from "./components/theme-provider";
 
 import "./styles.css";
 
 ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(
   <React.StrictMode>
-    <I18nProvider initial="en">
-      <App />
-    </I18nProvider>
+    <ThemeProvider defaultTheme="light" storageKey="nowaste-theme">
+      <I18nProvider initial="en">
+        <App />
+      </I18nProvider>
+    </ThemeProvider>
   </React.StrictMode>,
 );

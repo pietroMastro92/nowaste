@@ -43,6 +43,7 @@ const Settings: React.FC = () => {
   const handleSave = async () => {
     try {
       await updateSettings(formData);
+      setLang(formData.language); // Apply language change on save
       setHasChanges(false);
     } catch (error) {
       console.error('Failed to save settings:', error);
@@ -164,7 +165,7 @@ const Settings: React.FC = () => {
             id="language"
             name="language"
             value={formData.language}
-            onChange={(e) => { handleInputChange(e); setLang(e.target.value); }}
+            onChange={handleInputChange}
             className="px-3 py-2 rounded border w-40"
           >
             <option value="en">English</option>

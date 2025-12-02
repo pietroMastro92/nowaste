@@ -1,3 +1,6 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import BrandLogo from '../../components/BrandLogo';
 import IconBurst from '../../components/IconBurst';
 
 const Welcome: React.FC = () => {
