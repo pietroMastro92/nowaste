@@ -61,9 +61,7 @@ const Login: React.FC = () => {
         <div className="absolute bottom-[-20%] left-[-20%] w-96 h-96 bg-accent rounded-full opacity-20 blur-3xl animate-pulse delay-700"></div>
         
         <div className="relative z-10 text-center">
-          <div className="bg-white p-8 rounded-full shadow-xl mb-8 inline-block ring-8 ring-white/50">
-            <BrandLogo className="h-32 w-auto text-primary" />
-          </div>
+          <BrandLogo className="h-32 w-auto text-primary mb-8 mx-auto block" />
           <h2 className="text-4xl font-bold tracking-tight text-foreground mb-4">Welcome Back!</h2>
           <p className="text-xl text-muted-foreground max-w-sm mx-auto">
             Continue your journey to a waste-free kitchen.
