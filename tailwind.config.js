@@ -51,6 +51,10 @@ module.exports = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        "pop-yellow": "hsl(var(--pop-yellow))",
+      },
+      fontFamily: {
+        sans: ["Quicksand", "sans-serif"],
       },
       borderRadius: {
         lg: "var(--radius)",
